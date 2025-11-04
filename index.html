@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Resep Ayam Teriyaki</title>
+    <style>
+        body {
+            background-color: #F3F1EF;
+            color: #514642;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        h1 {
+            color: #F1945A;
+        }
+
+        button {
+            background-color: #F1945A;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            margin: 10px;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #e27f47;
+        }
+
+        #output {
+            margin-top: 40px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Resep Ayam Teriyaki 🍗</h1>
+    <p>Klik bahan untuk melihat hasilnya!</p>
+
+    <div>
+        <button onclick="addIngredient('Ayam')">Ayam</button>
+        <button onclick="addIngredient('Kecap Manis')">Kecap Manis</button>
+        <button onclick="addIngredient('Bumbu Teriyaki')">Bumbu Teriyaki</button>
+    </div>
+
+    <div id="output"></div>
+
+    <script>
+        // === DATA CLUMP (code smell #1) ===
+        // Variabel-variabel terpisah tapi selalu digunakan bersama
+        let ingredients = [];
+        let addedAyam = false;
+        let addedKecap = false;
+        let addedBumbu = false;
+
+        const output = document.getElementById('output');
+
+        // === LONG METHOD (code smell #2) ===
+        // Fungsi terlalu panjang dan berisi logika berulang
+        function addIngredient(item) {
+            if (item === 'Ayam') {
+                addedAyam = true;
+                if (!ingredients.includes('Ayam')) ingredients.push('Ayam');
+                output.innerHTML = "Kamu menambahkan Ayam 🐔";
+            } 
+            else if (item === 'Kecap Manis') {
+                addedKecap = true;
+                if (!ingredients.includes('Kecap Manis')) ingredients.push('Kecap Manis');
+                output.innerHTML = "Kamu menambahkan Kecap Manis 🍶";
+            } 
+            else if (item === 'Bumbu Teriyaki') {
+                addedBumbu = true;
+                if (!ingredients.includes('Bumbu Teriyaki')) ingredients.push('Bumbu Teriyaki');
+                output.innerHTML = "Kamu menambahkan Bumbu Teriyaki 🌿";
+            }
+
+            // Logika hasil
+            if (ingredients.length === 2) {
+                output.innerHTML += `<br>Campuran ${ingredients[0]} dan ${ingredients[1]} mulai harum! 🍴`;
+            } 
+            else if (addedAyam && addedKecap && addedBumbu) {
+                output.innerHTML = "🎉 Semua bahan dicampur! Ayam Teriyaki jadi! 🍱";
+            }
+        }
+    </script>
+</body>
+</html>
